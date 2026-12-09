@@ -1,76 +1,190 @@
-# CreditLens — Credit Risk Analyzer
+<div align="center">
 
-An end-to-end machine learning app that estimates a loan applicant's risk of default. An XGBoost model is served by a FastAPI backend, with a clean web interface on top.
+<img src="assets/banner.svg" alt="CreditLens – Credit Risk Analyzer" width="100%"/>
 
-**🔗 Live demo:** https://credit-risk-analyzer-p1ib.onrender.com/
-*(Hosted on a free instance — the first load may take ~30 seconds to wake up.)*
+<br/>
 
-![CreditLens interface](docs/ui-home.png)
+### See the risk. Understand the why.
 
-## Features
-- Enter applicant details and loan terms, get a **High Risk / Low Risk** decision with a risk score
-- Decision made with a **tuned threshold** (not the default 0.5) selected on validation data
-- Input validation with Pydantic (types, ranges, allowed categories)
-- Loan-to-income ratio calculated automatically
-- REST API with interactive docs at `/docs` and a `/health` endpoint
-- Containerized with Docker, deployed on Render
+A credit risk analyzer that predicts risk with **XGBoost**, serves it through **FastAPI**, and explains it with **SHAP** and calibration charts. Containerised with **Docker** and live on **Render**.
 
-| Low Risk example | High Risk example |
+<br/>
+
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-CreditLens-22d3ee?style=for-the-badge)](https://credit-risk-analyzer-p1ib.onrender.com)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-1F6FEB?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
+</div>
+
+---
+
+## 📖 Introduction
+
+**CreditLens** is a credit risk analysis app. A lightweight web interface sends applicant information to a **FastAPI** backend, where a trained **XGBoost** model produces the risk prediction.
+
+It was built as a hands-on practice project to take a Machine Learning model all the way from a notebook to a **live, containerised web application**.
+
+> 🔗 **Try it:** [credit-risk-analyzer-p1ib.onrender.com](https://credit-risk-analyzer-p1ib.onrender.com)
+
+---
+
+## ✨ Key Features
+
+| | Feature | Details |
+|---|---|---|
+| 🌲 | **XGBoost model** | Gradient-boosted decision trees for credit risk prediction. |
+| ⚡ | **FastAPI backend** | A fast Python API that serves the model. |
+| 🖥️ | **Lightweight web frontend** | Plain HTML, CSS and JavaScript, served from `main.py`. |
+| 🔍 | **SHAP explainability** | Charts that show which features push risk up or down. |
+| 📈 | **Calibration chart** | Checks how closely predicted risk matches observed outcomes. |
+| 📊 | **Reproducible charts** | Generated with `make_charts.py`. |
+| 🐳 | **Dockerised** | The same container runs locally and in production. |
+| ☁️ | **Deployed on Render** | Live on a Render web service. |
+
+<!-- TODO: add or remove rows once the repo has been checked (inputs, outputs, endpoints) -->
+
+---
+
+## 🖼️ Application Screenshots
+
+<!-- TODO: add screenshots here, e.g.
+<p align="center">
+  <img src="assets/your-screenshot.png" alt="..." width="90%"/>
+  <br/><sub><b>Caption</b></sub>
+</p>
+-->
+
+---
+
+<img src="assets/strip-pipeline.svg" alt="From applicant data to explainable risk" width="100%"/>
+
+## 🧠 How It Works
+
+1. **Input.** The user enters applicant details in the web interface.
+2. **Request.** The frontend sends them to the FastAPI backend.
+3. **Prediction.** The trained XGBoost model computes the credit risk.
+4. **Response.** The result is returned and displayed in the interface.
+5. **Explanation.** SHAP and calibration charts document how the model behaves.
+
+<!-- TODO: confirm the exact inputs, the output format and the model's target once the code has been checked -->
+
+---
+
+<img src="assets/strip-explainability.svg" alt="Calibration and SHAP" width="100%"/>
+
+## 🔍 Explainability & Calibration
+
+A risk score is only useful if you can trust it and understand it.
+
+**SHAP** (*SHapley Additive exPlanations*) shows how much each feature contributed to a prediction, and in which direction.
+
+- Features that push the prediction **toward higher risk** are shown in one colour.
+- Features that push it **toward lower risk** are shown in the other.
+
+**Calibration** checks whether predicted risks are honest. If a well-calibrated model says "30% risk" for a group of applicants, roughly 30% of them should actually default. The closer the calibration curve sits to the diagonal, the better calibrated the model is.
+
+The charts are generated by `make_charts.py`.
+
+> The animated charts above are **illustrations** of what these plots show, not results from the model.
+
+<!-- TODO: embed the real calibration and SHAP chart images here once their filenames are confirmed -->
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Tools |
 |---|---|
-| ![Low risk](docs/result-low.png) | ![High risk](docs/result-high.png) |
+| **Language** | Python |
+| **Machine Learning** | XGBoost |
+| **Explainability** | SHAP |
+| **Backend** | FastAPI |
+| **Frontend** | HTML, CSS, JavaScript |
+| **Containerisation** | Docker |
+| **Hosting** | Render |
 
-## Model
-- **Algorithm:** XGBoost classifier inside a scikit-learn pipeline
-- **Data:** Credit Risk Dataset (loan applicants, ~32k rows), target `loan_status`
-- **Inputs:** age, income, home ownership, employment length, loan purpose, loan grade, loan amount, interest rate, previous default, credit history length, loan-to-income ratio
-- **Decision threshold:** tuned and stored in `model/best_threshold`
+<!-- TODO: add pandas / NumPy / scikit-learn etc. once requirements.txt has been checked -->
 
-## Tech stack
-Python · XGBoost · scikit-learn · pandas · FastAPI · Pydantic · Uvicorn · HTML/CSS/JavaScript · Docker · Render
+---
 
-## API
-```bash
-curl -X POST https://YOUR-APP-NAME.onrender.com/predict \
-  -H "Content-Type: application/json" \
-  -d '{
-    "person_age": 24, "person_income": 28000,
-    "person_home_ownership": "RENT", "person_emp_length": 1,
-    "loan_intent": "MEDICAL", "loan_grade": "E",
-    "loan_amnt": 15000, "loan_int_rate": 15.5,
-    "cb_person_default_on_file": "Y", "cb_person_cred_hist_length": 2
-  }'
+## 📁 Project Folder Structure
+
+<!-- TODO: replace with the real tree. Known so far: main.py, make_charts.py, assets/ -->
+
 ```
-Response:
-```json
-{"default_probability": 0.88, "default_prediction": 1, "threshold": 0.874, "Result": "High Risk"}
+credit-risk-analyzer/
+├── assets/             # Screenshots and animated README banners
+├── main.py             # FastAPI app that also serves the frontend
+└── make_charts.py      # Generates the calibration and SHAP charts
 ```
 
-## Run locally
+---
+
+<img src="assets/strip-deploy.svg" alt="Docker and Render deployment" width="100%"/>
+
+## ⚙️ Run Locally
+
 ```bash
 git clone https://github.com/SyrnaxX/credit-risk-analyzer.git
 cd credit-risk-analyzer
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
-Open http://127.0.0.1:8000
 
-With Docker:
-```bash
-docker build -t credit-risk-analyzer .
-docker run -p 8000:8000 -e PORT=8000 credit-risk-analyzer
-```
+<!-- TODO: confirm the file names and the run command, and add Docker build and run commands with the correct port -->
 
-## Project structure
-```
-├── main.py            # FastAPI app (API + serves the frontend)
-├── model/             # predict.py, trained model, threshold, notebook
-├── schema/            # Pydantic input validation
-├── frontend/          # index.html (UI)
-├── docs/images/       # screenshots and charts
-├── Dockerfile
-└── requirements.txt
-```
+---
 
-## Disclaimer
-This is a portfolio project. Predictions are estimates based on patterns in historical data and should not be used for real lending decisions.
+## ☁️ Deployment
+
+CreditLens is packaged with **Docker** and hosted on a **Render** web service. Because free-tier services can go to sleep when idle, a scheduled keep-alive ping (via cron-job.org) keeps the app responsive.
+
+---
+
+## 🚀 Future Improvements
+
+- [ ] Add monitoring and logging for predictions.
+- [ ] Add automated tests for the API.
+- [ ] Add input validation and clearer error messages in the interface.
+- [ ] Show a per-prediction SHAP explanation in the web interface.
+- [ ] Add a CI pipeline that builds the Docker image on every push.
+- [ ] Retrain and compare additional models.
+
+---
+
+## 🎓 Learning Outcomes
+
+- Training and tuning an **XGBoost** model for a risk prediction task.
+- Explaining model behaviour with **SHAP**.
+- Checking probability quality with **calibration** plots.
+- Building and structuring a **FastAPI** application.
+- Writing a clean **HTML/CSS/JavaScript** frontend with no framework.
+- **Containerising** an application with Docker.
+- **Deploying** a live ML app to Render for the first time.
+
+---
+
+## 👤 Author
+
+**Dheeraj**
+GitHub: [@SyrnaxX](https://github.com/SyrnaxX)
+
+## 🙏 Acknowledgements
+
+- [XGBoost](https://xgboost.readthedocs.io/) for the model.
+- [SHAP](https://shap.readthedocs.io/) for model explanations.
+- [FastAPI](https://fastapi.tiangolo.com/) for the backend.
+- [Docker](https://www.docker.com/) and [Render](https://render.com/) for deployment.
+
+<br/>
+
+<img src="assets/footer-wave.svg" alt="Data in. Risk out. Explained." width="100%"/>
+
+<p align="center"><sub>If you like this project, consider giving it a ⭐</sub></p>
